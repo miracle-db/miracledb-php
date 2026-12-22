@@ -1,0 +1,50 @@
+{
+    "name": "miracledb/sdk",
+    "description": "Official PHP client for MiracleDB, the SQL database that keeps every version of every row",
+    "type": "library",
+    "license": "Apache-2.0",
+    "homepage": "https://miracledb.app",
+    "support": {
+        "docs": "https://miracledb.app/docs/en/sdk-php",
+        "email": "contact@miracledb.app"
+    },
+    "keywords": ["miracledb", "database", "postgresql", "sql", "query-builder", "laravel"],
+    "require": {
+        "php": "^8.2",
+        "ext-intl": "*",
+        "ext-mbstring": "*",
+        "ext-openssl": "*"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^11.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "MiracleDB\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "MiracleDB\\Tests\\": "tests/"
+        }
+    },
+    "suggest": {
+        "ext-pdo_pgsql": "Required for the PostgreSQL protocol (protocol: 'postgres', the default). Not needed with protocol: 'native'.",
+        "illuminate/console": "Registers optional php artisan miracledb:schema:* commands.",
+        "illuminate/support": "Enables Laravel service provider, config publishing, and facade auto-discovery."
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "MiracleDB\\Laravel\\MiracleDBServiceProvider"
+            ],
+            "aliases": {
+                "MiracleDB": "MiracleDB\\Laravel\\Facades\\MiracleDB"
+            }
+        }
+    },
+    "minimum-stability": "stable",
+    "config": {
+        "sort-packages": true
+    }
+}
